@@ -1,0 +1,18 @@
+{
+  "security": {
+    "last_offset": 27,
+    "last_upload": "2026-03-09T03:42:18.220054"
+  },
+  "file": {
+    "last_offset": 4,
+    "last_upload": "2026-03-09T04:04:23.014984"
+  },
+  "network": {
+    "last_offset": 4,
+    "last_upload": "2026-03-09T04:04:23.016488"
+  },
+  "command": {
+    "last_offset": 3,
+    "last_upload": "2026-03-09T04:04:23.017801"
+  }
+}

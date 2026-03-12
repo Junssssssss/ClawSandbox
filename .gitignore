@@ -1,0 +1,53 @@
+# ClawVault Server (company private code)
+clawvault-server/
+
+# Examples (not for production)
+examples/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# ClawVault Client venv (use requirements.txt instead)
+clawvault-client/venv/
+
+# User configuration files (use .default templates)
+config/vault-config.json
+config/sandbox-config.json
+config/rules.yaml
+
+# Logs
+logs/*.log
+*.log
+
+# Vault data
+vault/*.json
+vault/*.enc
+
+# Audit reports
+reports/*.txt
+reports/*.html
+
+# Backups
+*.backup
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary scripts
+fix_chinese.py
+translate_chinese.py

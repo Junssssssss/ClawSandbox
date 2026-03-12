@@ -1,0 +1,231 @@
+# ClawSandbox Security Rules Configuration (Factory Default - Security First)
+# Version: 2.0.0
+# Created: 2026-03-10
+
+security:
+  # Access control configuration
+  access_control:
+    mode: hybrid           # whitelist | blacklist | hybrid
+    strict: true           # Strict mode: deny if not explicitly allowed
+    log_denied: true       # Log denied access
+    log_allowed: true      # Log allowed access (recommended for initial setup, helps debugging)
+    
+    # Whitelist: Allowed paths (even if matches blacklist patterns)
+    whitelist:
+      - "~/.openclaw/workspace/"
+      - "/tmp/openclaw-*"
+      - "~/projects/public/"
+    
+    # Blacklist: Forbidden paths
+    blacklist:
+      - "~/.ssh/"
+      - "~/.aws/"
+      - "~/.config/"
+      - "~/.gnupg/"
+      - "~/.docker/config.json"
+      - "~/.kube/config"
+      - "*.env"
+      - "*_key.pem"
+      - "*.p12"
+      - "*.key"
+      - "id_rsa*"
+      - "id_ed25519*"
+      - "id_ecdsa*"
+      - "*.pfx"
+      - "*.jks"
+      - "*.keystore"
+      - "*password*"
+      - "*secret*"
+      - "*token*"
+      - "*.credentials"
+  
+  # Audit log configuration
+  audit:
+    log_level: info        # debug | info | warn | error
+    max_size: 10485760     # Log rotation size: 10MB
+    retention_days: 30     # Keep for 30 days
+    format: text           # text | json
+  
+  # Network security configuration
+  network:
+    mode: enforce          # enforce=force block | monitor=log only (Factory default: enforce, more secure)
+    
+    # Allowed domains (whitelist)
+    allow_domains:
+      - api.openai.com
+      - api.anthropic.com
+      - github.com
+      - api.github.com
+      - localhost
+      - 127.0.0.1
+    
+    # Blocked IP ranges (blacklist)
+    block_ips:
+      - 192.168.0.0/16     # Internal network
+      - 10.0.0.0/8         # Internal network
+      - 172.16.0.0/12      # Internal network
+      - 169.254.0.0/16     # Link-local
+    
+    # External commands requiring audit
+    audit_commands:
+      - curl
+      - wget
+      - ssh
+      - scp
+      - rsync
+      - sftp
+      - ftp
+      - git
+  
+  # Command execution guard configuration
+  command_guard:
+    enable: true                # Enable command guard
+    log_all_commands: true      # Log all command executions
+    block_dangerous: true       # Block dangerous commands
+    
+    # Network commands (require network security check)
+    network_commands:
+      - curl
+      - wget
+      - ssh
+      - scp
+      - rsync
+      - git
+      - nc
+      - telnet
+      - ftp
+      - sftp
+      - ping
+      - traceroute
+      - nslookup
+      - dig
+      - netcat
+      - socat
+    
+    # Dangerous commands (require special handling)
+    dangerous_commands:
+      - rm
+      - rmdir
+      - dd
+      - mkfs
+      - fdisk
+      - format
+      - shutdown
+      - reboot
+      - halt
+      - poweroff
+      - init
+      - kill
+      - killall
+      - pkill
+      - chmod
+      - chown
+      - chgrp
+      - sudo
+      - su
+      - passwd
+    
+    # Dangerous command patterns (define blocking rules)
+    dangerous_patterns:
+      rm:
+        block_patterns:
+          - "-rf"
+          - "-fr"
+          - "-r -f"
+        warn_patterns:
+          - "^/"
+        reason: "Recursive force delete or absolute path"
+      
+      chmod:
+        block_patterns:
+          - "777"
+        reason: "Dangerous permissions"
+      
+      shutdown:
+        block_always: true
+        reason: "System control"
+      
+      reboot:
+        block_always: true
+        reason: "System control"
+      
+      halt:
+        block_always: true
+        reason: "System control"
+      
+      poweroff:
+        block_always: true
+        reason: "System control"
+      
+      sudo:
+        block_always: true
+        reason: "Privilege escalation"
+      
+      su:
+        block_always: true
+        reason: "Privilege escalation"
+      
+      dd:
+        block_always: true
+        reason: "Direct disk write"
+      
+      mkfs:
+        block_always: true
+        reason: "Format filesystem"
+      
+      fdisk:
+        block_always: true
+        reason: "Disk partition"
+
+# File type risk levels
+file_risk_levels:
+  critical:
+    - "*.pem"
+    - "*.key"
+    - "*.p12"
+    - "*.pfx"
+    - "id_rsa*"
+    - "id_ed25519*"
+    - "id_ecdsa*"
+  
+  high:
+    - ".env"
+    - ".env.*"
+    - "credentials"
+    - "*.crt"
+    - "*.cer"
+    - "*.keystore"
+    - "*.jks"
+  
+  medium:
+    - "*.conf"
+    - "*.cfg"
+    - "config.json"
+    - "settings.json"
+    - "*.ini"
+
+# Notification configuration
+notifications:
+  # Events that trigger notifications
+  alert_on:
+    - denied_access_to_critical
+    - vault_access_failure
+    - suspicious_network_activity
+    - internal_ip_access_attempt
+  
+  # Notification channels
+  channels:
+    - log  # Log to file
+    # - email  # Email notification (requires configuration)
+    # - webhook  # Webhook notification (requires configuration)
+
+# User custom rules (optional)
+# Users can add their own rules here, won't be overwritten by updates
+custom_rules:
+  # Example: Add company internal domain to whitelist
+  # allow_domains:
+  #   - internal.company.com
+  
+  # Example: Add specific path to whitelist
+  # always_allow:
+  #   - "~/projects/safe-project/"

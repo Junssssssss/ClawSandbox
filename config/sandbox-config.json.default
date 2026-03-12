@@ -1,0 +1,23 @@
+{
+  "vault": {
+    "enable": true,
+    "backend": "1password",
+    "comment": "Default uses 1Password (no server required), options: clawvault | 1password"
+  },
+  "access_control": {
+    "enable": true,
+    "comment": "File access control (enabled by default)"
+  },
+  "network_guard": {
+    "enable": true,
+    "comment": "Network access control (enabled by default)"
+  },
+  "command_guard": {
+    "enable": true,
+    "comment": "Command execution guard (enabled by default). Detailed rules are in config/rules.yaml"
+  },
+  "audit": {
+    "enable": true,
+    "comment": "Audit logging (enabled by default)"
+  }
+}
